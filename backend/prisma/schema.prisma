@@ -6,14 +6,20 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-
 model Stock {
   id            Int      @id @default(autoincrement())
   itemName      String
-  sku           String
+  sku           String   @unique  // ✅ Unique constraint
   category      String
   unit          String
   currentStock  Float
   reorderLevel  Int
   status        String
+}
+
+model UploadedFile {
+  id          Int      @id @default(autoincrement())
+  filename    String
+  fileHash    String   @unique
+  uploadedAt  DateTime @default(now())
 }
